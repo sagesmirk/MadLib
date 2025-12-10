@@ -1,0 +1,91 @@
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1b2a4a 0, #050814 55%, #6f7aaf 100%);
+  color: #f8f9fa;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* My own term "hero" to identify easier, I dont know colour schemes perfect*/
+.hero-section {
+  background: linear-gradient(135deg, rgba(199, 1, 199, 0.9), rgba(53, 2, 110, 0.8));
+  box-shadow: 0 10px 30px rgba(241, 240, 240, 0.5);
+}
+
+/* Cards */
+.form-card,
+.story-card {
+  border: none;
+  border-radius: 1rem;
+  background: rgba(136, 25, 130, 0.9);
+  backdrop-filter: blur(10px);
+  color: #f8f9fa;
+}
+.card-body p.text-muted {
+  color: white;
+}
+.form-card .form-label {
+  font-weight: 500;
+}
+
+.form-control,
+.form-select {
+  background-color: #020617;
+  border-color: #1e293b;
+  color: #e5e7eb;
+}
+
+.form-control::placeholder {
+  color: #6b7280;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25);
+  background-color: #020617;
+  color: #f9fafb;
+}
+
+/* Story output */
+.story-output {
+  min-height: 180px;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px dashed rgba(148, 163, 184, 0.7);
+  white-space: pre-wrap;
+}
+
+/* Da Foot */
+.footer-section {
+  background: #020617;
+  border-top: 1px solid rgba(15, 23, 42, 0.9);
+}
+
+/* Da Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #47035c, #c70ebe);
+  border: none;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-outline-secondary {
+  border-color: #6b7280;
+  color: #e5e7eb;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* Small screens */
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}

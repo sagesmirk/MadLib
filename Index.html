@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+<head>
+	
+	<meta charset="UTF-8">
+    <title>An Aliens First Day</title>
+    <meta name="viewport" content="width=device-width, intiatal-scale=1">
+	
+<!--BootStrap-->
+ <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+
+  <!-- My CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="py-5 mb-4 text-center text-light hero-section">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Alien MadLib Generator</h1>
+      <p class="lead mb-0">
+        Help an alien survive their first day as a human student at Lethbridge Polytechnic. <br>By Sage Okeynan</br>
+      </p>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="mb-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- FORM -->
+        <section class="col-lg-6">
+          <div class="card shadow form-card">
+            <div class="card-body">
+              <h2 class="h4 mb-3">Fill in the blanks</h2>
+              <!--I cant figure out how t change the colour of the fonts for both parts so they are dark grey-->
+              <p class="text-muted small" style="color: white;">
+                Enter your words below, choose a story mood, then click <strong>Generate Story</strong>.
+              </p>
+<!--i changed them on here and css and nothing-->
+              <form id="madlibForm">
+                <!-- Row 1 -->
+                <div class="mb-3">
+                  <label for="alienName" class="form-label">Alien name</label>
+                  <input type="text" class="form-control" id="alienName" placeholder="Zog" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="planetName" class="form-label">Planet name</label>
+                  <input type="text" class="form-control" id="planetName" placeholder="Glimora-7" required>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="mb-3">
+                  <label for="mission" class="form-label">
+                    Reason for coming to Lethbridge Polytechnic
+                  </label>
+                  <input type="text" class="form-control" id="mission"
+                         placeholder="study human media" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="bodyPart" class="form-label">Glowing body part</label>
+                  <input type="text" class="form-control" id="bodyPart"
+                         placeholder="left elbow" required>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="mb-3">
+                  <label for="humanName" class="form-label">Name of a human student</label>
+                  <input type="text" class="form-control" id="humanName" placeholder="Jordan" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="weirdItem" class="form-label">Weird item they’re holding</label>
+                  <input type="text" class="form-control" id="weirdItem"
+                         placeholder="glowing slime cube" required>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="mb-3">
+                  <label for="object" class="form-label">
+                    “Normal human” object
+                  </label>
+                  <input type="text" class="form-control" id="object"
+                         placeholder="backpack" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="alienWord" class="form-label">Alien true name / word</label>
+                  <input type="text" class="form-control" id="alienWord"
+                         placeholder="XBoB-99" required>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="mb-3">
+                  <label for="animal" class="form-label">Random animal</label>
+                  <input type="text" class="form-control" id="animal"
+                         placeholder="Dog" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="compliment" class="form-label">Compliment (adjective)</label>
+                  <input type="text" class="form-control" id="compliment"
+                         placeholder="awesome" required>
+                </div>
+
+                <!-- DROPDOWN think this required -->
+                <div class="mb-3">
+                  <label for="mood" class="form-label">Story mood</label>
+                  <select class="form-select" id="mood" required>
+                    <option value="" selected disabled>Choose Ya mood…</option>
+                    <option value="chaotic">Chaotic</option>
+                    <option value="wholesome">Wholesome</option>
+                    <option value="awkward">Awkward</option>
+                    <option value="epic">Majestic</option>
+                  </select>
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-primary flex-grow-1">
+                    Generate Story
+                  </button>
+                  <button type="reset" class="btn btn-outline-secondary">
+                    Reset
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- STORY -->
+        <section class="col-lg-6">
+          <div class="card shadow story-card">
+            <div class="card-body">
+              <h2 class="h4 mb-3">Your Story</h2>
+              <p class="text-muted small" style="color: white;">
+                Your alien’s first day will appear here after you submit the form.
+              </p>
+              <div id="storyOutput" class="story-output">
+                <!-- Generated story goes here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Da FOOT -->
+  <footer class="py-3 text-center text-light footer-section">
+    <div class="container small">
+      <p class="mb-1">&copy; 2025 Sage Okeynan – Alien MadLib Assignment</p>
+      <p class="mb-0">Built with HTML, CSS, JavaScript &amp; Bootstrap 5</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Just trying new things -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- My JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
